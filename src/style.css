@@ -198,3 +198,20 @@ html:has(.tv-page), body:has(.tv-page), #root:has(.tv-page){height:100%;min-heig
   .tv-grid:has(.tv-court:nth-child(9)) .tv-match strong{font-size:clamp(.72rem,1.05vw,1rem);line-height:1.08;}
   .tv-grid:has(.tv-court:nth-child(9)) .tv-match em{font-size:.75rem;}
 }
+
+/* Final TV court-card fix: let the court grid size to its content.
+   The previous one-screen fixed rows clipped the second line of players
+   when many courts were active. */
+@media (min-width:761px){
+  html:has(.tv-page), body:has(.tv-page), #root:has(.tv-page){height:auto;min-height:100%;overflow:auto}
+  .tv-page{height:auto;min-height:100dvh;grid-template-rows:auto auto auto;overflow:visible}
+  .tv-main-layout{min-height:auto;overflow:visible}
+  .tv-board-content{grid-template-rows:auto auto;overflow:visible}
+  .tv-courts,.tv-bottom{min-height:auto;overflow:visible}
+  .tv-grid{height:auto;grid-auto-rows:minmax(104px,auto);align-content:start}
+  .tv-court{min-height:104px;height:auto;overflow:visible}
+  .tv-match{margin-top:8px;align-items:start}
+  .tv-match>div{min-width:0;gap:4px}
+  .tv-match strong{display:block;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.12}
+  .tv-grid:has(.tv-court:nth-child(9)) .tv-court{min-height:104px}
+}
