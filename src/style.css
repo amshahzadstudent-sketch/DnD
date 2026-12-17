@@ -187,3 +187,19 @@ html:has(.tv-page), body:has(.tv-page), #root:has(.tv-page){height:100%;min-heig
 .tv-empty{padding:3vh 0}
 @media(max-width:760px){html:has(.tv-page),body:has(.tv-page),#root:has(.tv-page){height:auto;min-height:100%;overflow:auto}.tv-page{height:auto;min-height:100dvh;overflow:visible;grid-template-rows:auto auto auto}.tv-main-layout{grid-template-columns:1fr;overflow:visible}.tv-board-content{grid-template-rows:auto auto;overflow:visible}.tv-grid{height:auto;grid-template-columns:1fr}.tv-court{min-height:130px}.tv-bottom{grid-template-columns:1fr;overflow:visible}.tv-qr-panel{order:-1}.tv-qr-image{width:min(46vw,190px)}.tv-footer{flex-wrap:wrap}.tv-top{align-items:center;flex-direction:row}.tv-branding>img{width:48px;height:48px}}
 @media(min-width:761px) and (max-height:650px){.tv-page{padding:10px;gap:6px}.tv-top{padding-bottom:6px}.tv-branding>img{width:42px;height:42px}.tv-top h1{font-size:2rem}.tv-page h2{margin-bottom:5px}.tv-board-content{grid-template-rows:minmax(0,1.2fr) minmax(0,.7fr)}.tv-qr-panel{padding:8px}.tv-qr-image{width:min(100%,120px)}.tv-qr-panel p{margin:5px 0}.tv-footer{padding-top:4px}}
+
+/* TV court-name visibility fix: allow all four player names to wrap and remain visible. */
+@media (min-width:761px){
+  .tv-board-content{grid-template-rows:minmax(0,1.85fr) minmax(0,.55fr)}
+  .tv-grid{height:calc(100% - 28px);grid-auto-rows:minmax(0,1fr);align-content:stretch}
+  .tv-court{min-height:0;height:auto;overflow:visible;display:flex;flex-direction:column}
+  .tv-match{flex:1;min-height:0;align-items:center;margin-top:clamp(8px,1vw,14px);gap:clamp(6px,.8vw,12px)}
+  .tv-match>div{min-width:0;min-height:0;gap:clamp(4px,.55vw,8px);align-content:center}
+  .tv-match strong{display:block;min-width:0;max-width:100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;word-break:normal;line-height:1.12;font-size:clamp(.78rem,1.25vw,1.2rem)}
+  .tv-match em{flex:none;font-size:clamp(.72rem,.95vw,.95rem)}
+}
+@media (min-width:761px) and (max-height:650px){
+  .tv-board-content{grid-template-rows:minmax(0,1.8fr) minmax(0,.5fr)}
+  .tv-match{margin-top:6px}
+  .tv-match strong{font-size:clamp(.72rem,1.1vw,1rem)}
+}
